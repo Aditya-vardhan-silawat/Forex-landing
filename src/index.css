@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFD700;
+  --color-primary-light: #FFFACD;
+  --color-primary-dark: #B8860B;
+  --color-secondary: #39FF14;
+  --color-secondary-light: #7FFF00;
+  --color-secondary-dark: #008000;
+  --color-background: #050505;
+  --color-background-alt: #0A0A0A;
+  --color-background-card: #121212;
+  
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-white antialiased selection:bg-primary/30;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-background-card/50 backdrop-blur-lg border border-white/10 rounded-2xl hover:border-primary/50 transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-primary text-black font-bold rounded-full hover:bg-primary-dark transition-all duration-300 shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:shadow-[0_0_30px_rgba(255,215,0,0.5)] active:scale-95;
+  }
+  
+  .btn-outline {
+    @apply px-6 py-3 border border-white/20 text-white font-medium rounded-full hover:bg-white/10 transition-all duration-300 active:scale-95;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-light via-primary to-primary-dark;
+  }
+
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary-light via-secondary to-secondary-dark;
+  }
+
+  .section-padding {
+    @apply py-20 px-6 lg:px-12 max-w-7xl mx-auto;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
+
+/* Scroll Fade Animations */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
